@@ -1,0 +1,22 @@
+name: main
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build dummy dist
+        run: |
+          mkdir -p dist
+          printf 'POC-CROSSBAR-ARTIFACT %s\n' "$(date -u +%FT%TZ)" > dist/dist-packages-deadbeef.tar.gz
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-packages-deadbeef
+          path: dist/
